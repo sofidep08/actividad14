@@ -7,7 +7,12 @@ def quick_sort(lista):
     ultimo = [x for x in lista[1:] if x > pivote]
     return quick_sort(primero) + igual + quick_sort(ultimo)
 
-
+def mostrar(diccionario):
+    for numero_dorsal, datos in diccionario:
+        print(f"Número de dorsal: {numero_dorsal}")
+        print(f"Nombre: {datos["nombre"]}")
+        print(f"Edad: {datos["edad"]}")
+        print(f"Categoria: {datos["categoria"]}")
 
 participantes={}
 opcion = 0
@@ -22,7 +27,7 @@ while opcion!=4:
         if opcion in [1,2,3,4]:
             match opcion:
                 case 1:
-                    cantidad=int(input("Ingrese la cantidad de participantes que registrara: "))
+                    cantidad=int(input("Ingrese la cantidad de participantes que registrará: "))
                     for i in range(cantidad):
                         numero_dorsal=int(input("Ingrese el numero de dorsal: "))
                         nombre=input("Ingrese el nombre: ")
@@ -33,11 +38,10 @@ while opcion!=4:
                             "edad":edad,
                             "catoria":catoria
                         }
-                    orden_nombre=quick_sort(list(participantes.items()))
                 case 2:
-                    print("Perticipantes ordenados por nombre")
-
-
+                    print("Participantes ordenados por nombre")
+                    orden = quick_sort(list(participantes.items()))
+                    mostrar(orden)
         else:
             print("Opcion invalida")
     except ValueError:
