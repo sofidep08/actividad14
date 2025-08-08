@@ -52,5 +52,3 @@ while opcion!=4:
             print("Opcion invalida")
     except ValueError:
         print("Opcion invalida")
-    if opcion!=4:
-        print("Presione ENTER para continuar")
