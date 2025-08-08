@@ -1,0 +1,46 @@
+def quick_sort(lista):
+    if len(lista) <=1:
+        return lista
+    pivote = lista[0]
+    primero = [x for x in lista[1:] if x < pivote]
+    igual = [x for x in lista if x == pivote]
+    ultimo = [x for x in lista[1:] if x > pivote]
+    return quick_sort(primero) + igual + quick_sort(ultimo)
+
+
+
+participantes={}
+opcion = 0
+while opcion!=4:
+    try:
+
+        print("[1] Registrar participantes")
+        print("[2] Mostrar participantes ordenados por nombre")
+        print("[3] Mostrar participantes ordenados por edad")
+        print("[4] Salir")
+        opcion = int(input("Elija una opcion: "))
+        if opcion in [1,2,3,4]:
+            match opcion:
+                case 1:
+                    cantidad=int(input("Ingrese la cantidad de participantes que registrara: "))
+                    for i in range(cantidad):
+                        numero_dorsal=int(input("Ingrese el numero de dorsal: "))
+                        nombre=input("Ingrese el nombre: ")
+                        edad=int(input("Ingrese el edad: "))
+                        catoria=input("Ingrese la catoria: ")
+                        participantes[numero_dorsal]={
+                            "nombre":nombre,
+                            "edad":edad,
+                            "catoria":catoria
+                        }
+                    orden_nombre=quick_sort(list(participantes.items()))
+                case 2:
+                    print("Perticipantes ordenados por nombre")
+
+
+        else:
+            print("Opcion invalida")
+    except ValueError:
+        print("Opcion invalida")
+    if opcion!=4:
+        print("Presione ENTER para continuar")
