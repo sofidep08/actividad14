@@ -42,6 +42,12 @@ while opcion!=4:
                     print("Participantes ordenados por nombre")
                     orden = quick_sort(list(participantes.items()))
                     mostrar(orden)
+                case 3:
+                    print("Participantes ordenados por edad")
+                    orden = quick_sort(list(participantes.items()))
+                    mostrar(orden)
+                case 4:
+                    print("Saliendo del menú...")
         else:
             print("Opcion invalida")
     except ValueError:
